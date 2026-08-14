@@ -2,7 +2,7 @@ import { useState } from 'react'
 import type { SubmitEventHandler } from 'react'
 import { useAuth } from '../../hooks/useAuth'
 
-export function AuthForm() {
+export function AuthForm({ onSuccess }: { onSuccess: () => void }) {
     const [email, setEmail] = useState('')
     const [password, setPassword] = useState('')
     const [mode, setMode] = useState<'signup' | 'signin'>('signup')
@@ -11,7 +11,7 @@ export function AuthForm() {
     const handleSubmit: SubmitEventHandler<HTMLFormElement> = async (e) => {
         e.preventDefault()
         const result = mode === 'signup' ? await signUp(email, password) : await signIn(email, password)
-        if (!result.error) alert(`${mode === 'signup' ? 'Signed up' : 'Signed in'} successfully!`)
+        if (!result.error) onSuccess()
     }
 
     return (
